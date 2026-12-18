@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="NOCTÉ — Private Events & VIP Hospitality. Exclusive events, VIP tables, bottle service and unforgettable nights.">
+<link rel="icon" href="data:,">
+<title>NOCTÉ — Private Events &amp; VIP Hospitality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070708; --char:#141416; --char2:#1c1c1f; --char3:#232327;
+  --gold:#c9a45c; --gold2:#d4af6a; --gold-soft:rgba(201,164,92,.55);
+  --silver:#c0c4cc; --amber:#ffb347;
+  --ink:#f4f1ea; --body:#d8d5cd; --muted:#a9a69e;
+  --line:rgba(201,164,92,.22); --line-soft:rgba(244,241,234,.09);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",-apple-system,"Segoe UI",sans-serif;
+  --header-h:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--black);color:var(--body);font-family:var(--sans);font-weight:300;font-size:16.5px;line-height:1.65;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer;background:none;border:none;color:inherit;min-height:36px}
+section{scroll-margin-top:calc(var(--header-h) + 8px);position:relative;overflow-x:clip}
+::selection{background:var(--gold);color:#141005}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+/* ---------- loader ---------- */
+#loader{position:fixed;top:0;left:0;width:100%;height:100%;max-width:100vw;overflow:hidden;z-index:3000;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:loaderOut .5s ease .7s forwards;pointer-events:none}
+#loader .l-mark{max-width:92vw;text-align:center;font-family:var(--serif);font-size:clamp(34px,7vw,58px);letter-spacing:.3em;text-indent:.3em;color:var(--ink);animation:loaderIn .8s ease both}
+#loader .l-mark em{font-style:normal;color:var(--gold2)}
+#loader .l-sub{max-width:92vw;text-align:center;font-size:10px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:var(--gold)}
+#loader .l-rule{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ruleGrow .8s ease .15s forwards}
+@keyframes loaderIn{from{opacity:0}to{opacity:1}}
+@keyframes ruleGrow{to{width:min(300px,60vw)}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--header-h);display:flex;align-items:center;gap:28px;padding:0 clamp(18px,4vw,52px);background:linear-gradient(180deg,rgba(7,7,8,.72),rgba(7,7,8,.28) 70%,transparent);transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(10,10,11,.86);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line-soft)}
+.brand{display:flex;flex-direction:column;line-height:1;flex:none;padding:6px 0}
+.brand .b-name{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:.3em;color:var(--ink)}
+.brand .b-name em{font-style:normal;color:var(--gold2)}
+.brand .b-desc{font-size:8px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:4px;white-space:nowrap}
+nav.main{display:flex;gap:clamp(16px,2.4vw,34px);margin-left:auto}
+nav.main a{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--body);padding:10px 2px;position:relative;transition:color .3s;white-space:nowrap}
+nav.main a::after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:0;background:var(--gold);transition:width .35s}
+nav.main a:hover{color:var(--ink)}nav.main a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;padding:15px 30px;min-height:48px;position:relative;overflow:hidden;transition:color .35s,border-color .35s,background .35s,transform .2s;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(120deg,#a8843f,var(--gold) 45%,var(--gold2));color:#171106;border:1px solid var(--gold)}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-gold:hover::after{left:130%}
+.btn-ghost{border:1px solid rgba(244,241,234,.45);color:var(--ink);background:rgba(7,7,8,.25);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-line{border:1px solid var(--gold-soft);color:var(--gold2);background:transparent}
+.btn-line:hover{background:rgba(201,164,92,.12);border-color:var(--gold)}
+.header-cta{flex:none;padding:12px 22px;min-height:44px}
+#burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;margin-left:auto}
+#burger span{display:block;height:1.5px;background:var(--ink);transition:.35s}
+#burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#mobileMenu{position:fixed;inset:0;z-index:990;background:rgba(7,7,8,.97);backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;padding:100px clamp(28px,8vw,64px) 48px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#mobileMenu.open{opacity:1;visibility:visible}
+#mobileMenu a.mm-link{font-family:var(--serif);font-size:clamp(30px,8vw,42px);color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:baseline}
+#mobileMenu a.mm-link small{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--gold)}
+#mobileMenu .btn{margin-top:30px}
+/* ---------- shared ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
+.kicker{font-size:10.5px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px}
+.kicker::before{content:"";width:44px;height:1px;background:var(--gold)}
+.kicker.center{justify-content:center}.kicker.center::after{content:"";width:44px;height:1px;background:var(--gold)}
+h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,56px);line-height:1.12;color:var(--ink);margin:18px 0 16px}
+h2.title em{font-style:italic;color:var(--gold2)}
+.lede{max-width:640px;color:var(--body);font-size:17px}
+.sec{padding:clamp(76px,10vw,132px) 0}
+.sec-head{margin-bottom:clamp(40px,5vw,64px)}
+.sec-head.split{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+.glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,179,71,.13),transparent 65%);filter:blur(10px)}
+.sample-tag{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--gold-soft);padding:4px 10px;border-radius:99px;background:rgba(7,7,8,.55)}
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:sepia(.22) saturate(1.08) brightness(.78);animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-1.5%)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.62) 0%,rgba(7,7,8,.28) 34%,rgba(7,7,8,.52) 62%,rgba(7,7,8,.96) 100%),radial-gradient(ellipse 70% 46% at 50% 78%,rgba(255,179,71,.14),transparent 70%)}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:calc(var(--header-h) + 40px) 20px 0;width:100%}
+.hero .kicker{justify-content:center}
+.hero .kicker::after{content:"";width:44px;height:1px;background:var(--gold)}
+.hero h1{text-shadow:0 4px 44px rgba(0,0,0,.65);font-family:var(--serif);font-weight:500;color:var(--ink);font-size:clamp(40px,7.4vw,92px);line-height:1.06;letter-spacing:.02em;margin:26px auto 8px;max-width:1050px;text-wrap:balance}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;animation:riseIn 1.1s cubic-bezier(.22,.8,.3,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.16s;color:var(--gold2);font-style:italic}
+.hero h1 .line:nth-child(3)>span{animation-delay:.32s}
+@keyframes riseIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.hero-sub{font-size:clamp(13px,1.8vw,16px);letter-spacing:.34em;text-transform:uppercase;color:#ece7da;margin:22px 0 38px;animation:fadeUp 1s ease .55s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s ease .75s both}
+.hero-ctas .btn{min-width:250px}
+.scroll-cue{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;margin:52px auto 26px;color:var(--silver);font-size:9.5px;letter-spacing:.4em;text-transform:uppercase;padding:6px 14px}
+.scroll-cue .wire{width:1px;height:52px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue .wire::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--amber);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{to{top:110%}}
+.pillars{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(7,7,8,.66);backdrop-filter:blur(12px)}
+.pillars .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.pillars a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:20px 8px 18px;text-align:center;border-left:1px solid var(--line-soft);transition:background .3s}
+.pillars a:first-child{border-left:none}
+.pillars a:hover{background:rgba(201,164,92,.08)}
+.pillars b{font-family:var(--serif);font-weight:500;font-size:clamp(15px,2vw,20px);color:var(--ink);letter-spacing:.06em}
+.pillars span{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+/* ---------- experiences ---------- */
+#experiences{background:linear-gradient(180deg,var(--black),#0c0c0e 30%,var(--black))}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.exp-card{background:var(--char);border:1px solid var(--line-soft);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,transform .4s}
+.exp-card:hover{border-color:var(--gold-soft);transform:translateY(-5px)}
+.exp-media{position:relative;height:248px;overflow:hidden;flex:none}
+.exp-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(1.05);transition:transform 1.1s cubic-bezier(.22,.8,.3,1),filter .6s}
+.exp-card:hover .exp-media img{transform:scale(1.08);filter:brightness(1)}
+.exp-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(10,10,11,.82))}
+.exp-num{position:absolute;z-index:2;left:20px;bottom:10px;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--gold2)}
+.exp-body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.exp-body h3{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--ink);line-height:1.2}
+.exp-body p{font-size:15px;color:var(--body);flex:1}
+.discover{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);padding:10px 0 4px;border-bottom:1px solid var(--gold-soft);transition:gap .3s,color .3s}
+.discover:hover{gap:16px;color:var(--amber)}
+/* ---------- VIP ---------- */
+#vip{background:var(--char);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden}
+.vip-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(36px,5vw,72px);align-items:start}
+.vip-media{position:relative}
+.vip-media .main-img{width:100%;height:560px;object-fit:cover;filter:brightness(.9)}
+.vip-media::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold-soft);pointer-events:none;z-index:2}
+.vip-badge{position:absolute;z-index:3;left:22px;bottom:22px;background:rgba(7,7,8,.78);backdrop-filter:blur(10px);border:1px solid var(--line);padding:18px 22px;max-width:320px}
+.vip-badge b{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--ink);display:block;line-height:1.25}
+.vip-badge span{font-size:13.5px;color:var(--body)}
+.vip-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.vip-point{border:1px solid var(--line-soft);background:rgba(7,7,8,.35);padding:18px}
+.vip-point b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--gold2);margin-bottom:5px}
+.vip-point p{font-size:13.5px;line-height:1.55}
+.builder{background:linear-gradient(165deg,var(--char2),#101012);border:1px solid var(--line);padding:clamp(24px,3.4vw,38px);position:relative}
+.builder::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.builder h3{font-family:var(--serif);font-weight:500;font-size:29px;color:var(--ink);line-height:1.2}
+.builder .b-sub{font-size:14px;color:var(--muted);margin:8px 0 24px}
+.field{margin-bottom:22px}
+.field>label,.field>span.flabel{display:block;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:11px}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line-soft);width:fit-content;background:rgba(7,7,8,.4)}
+.stepper button{width:52px;height:52px;font-size:22px;color:var(--gold2);transition:background .3s}
+.stepper button:hover{background:rgba(201,164,92,.14)}
+.stepper .count{min-width:96px;text-align:center;font-family:var(--serif);font-size:24px;color:var(--ink)}
+.stepper .count small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--line-soft);color:var(--body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 17px;min-height:42px;transition:.3s;background:rgba(7,7,8,.3)}
+.chip:hover{border-color:var(--gold-soft);color:var(--ink)}
+.chip.sel{background:linear-gradient(120deg,#a8843f,var(--gold2));color:#171106;border-color:var(--gold);font-weight:500}
+input[type=date],input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;background:rgba(7,7,8,.45);border:1px solid var(--line-soft);color:var(--ink);font-family:var(--sans);font-size:15.5px;font-weight:300;padding:14px 16px;min-height:52px;outline:none;transition:border-color .3s;border-radius:0;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input[type=date]{color-scheme:dark}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a45c' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+textarea{resize:vertical;min-height:96px;line-height:1.55}
+::placeholder{color:#7d7a72}
+.summary{border:1px dashed var(--gold-soft);background:rgba(201,164,92,.06);padding:18px 20px;margin:6px 0 22px}
+.summary h4{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;font-size:14.5px}
+.summary dt{color:var(--muted)} .summary dd{color:var(--ink);text-align:right}
+.err{display:none;color:#ff9d8a;font-size:13px;margin-top:7px}
+.err.show{display:block}
+.demo-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+.success-panel{display:none;border:1px solid var(--gold);background:rgba(201,164,92,.08);padding:26px;text-align:center}
+.success-panel.show{display:block;animation:fadeUp .6s ease both}
+.success-panel .s-mark{font-family:var(--serif);font-size:40px;color:var(--gold2);line-height:1}
+.success-panel h4{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--ink);margin:10px 0 8px}
+.success-panel p{font-size:14.5px}
+.success-panel .s-sum{margin:16px auto 4px;text-align:left;max-width:420px;font-size:14px;border-top:1px solid var(--line-soft);padding-top:14px}
+.success-panel .s-sum div{display:flex;justify-content:space-between;gap:20px;padding:3px 0}
+.success-panel .s-sum span{color:var(--muted)} .success-panel .s-sum b{font-weight:400;color:var(--ink);text-align:right}
+.success-panel .btn{margin-top:18px}
+/* ---------- events ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.event-card{background:var(--char);border:1px solid var(--line-soft);overflow:hidden;display:flex;flex-direction:column;transition:border-color .4s,transform .4s}
+.event-card:hover{border-color:var(--gold-soft);transform:translateY(-5px)}
+.event-card.hide{display:none}
+.event-media{position:relative;height:232px;overflow:hidden;flex:none}
+.event-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.88);transition:transform 1.1s cubic-bezier(.22,.8,.3,1)}
+.event-card:hover .event-media img{transform:scale(1.08)}
+.event-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.18),transparent 40%,rgba(10,10,11,.75))}
+.event-media .cat{position:absolute;z-index:2;top:16px;left:16px}
+.event-media .sample-tag{position:absolute;z-index:2;top:16px;right:16px}
+.cat{font-size:9px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;background:linear-gradient(120deg,#a8843f,var(--gold2));color:#171106;padding:6px 12px}
+.event-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:9px;flex:1}
+.event-body h3{font-family:var(--serif);font-weight:500;font-size:26px;color:var(--ink);line-height:1.18}
+.event-body p{font-size:14.5px;flex:1}
+.event-meta{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--silver);border-top:1px solid var(--line-soft);padding-top:13px;margin-top:4px}
+.event-meta span{display:flex;gap:9px;align-items:center}
+.event-meta svg{flex:none}
+.event-body .btn{margin-top:14px;width:100%}
+/* ---------- about ---------- */
+#about{background:linear-gradient(180deg,var(--black),#0d0d0f)}
+.about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(38px,5.5vw,80px);align-items:center}
+.about-media{position:relative}
+.about-media img{width:100%;height:600px;object-fit:cover;filter:brightness(.92)}
+.about-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(7,7,8,.55))}
+.about-quote{position:absolute;z-index:2;right:-14px;bottom:34px;background:rgba(10,10,11,.88);border:1px solid var(--line);backdrop-filter:blur(10px);padding:22px 26px;max-width:300px}
+.about-quote p{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--ink)}
+.about-quote span{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-top:10px}
+.about-copy p{margin-bottom:18px;font-size:16.5px}
+.about-copy p strong{font-weight:500;color:var(--ink)}
+.pillar-list{margin-top:30px;border-top:1px solid var(--line-soft)}
+.pillar-list li{list-style:none;display:flex;gap:22px;align-items:baseline;padding:17px 2px;border-bottom:1px solid var(--line-soft)}
+.pillar-list .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;line-height:1.5;padding-right:10px;flex:none;width:44px}
+.pillar-list b{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--ink);flex:none;min-width:190px}
+.pillar-list span{font-size:14px;color:var(--muted)}
+/* ---------- private ---------- */
+.private-band{position:relative;overflow:hidden}
+.private-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) sepia(.18)}
+.private-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,8,.94) 8%,rgba(7,7,8,.72) 52%,rgba(7,7,8,.3)),linear-gradient(0deg,rgba(7,7,8,.85),transparent 45%)}
+.private-inner{position:relative;z-index:2;padding:clamp(84px,11vw,140px) 0}
+.occasions{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 40px;max-width:760px}
+.occasion{border:1px solid rgba(244,241,234,.35);background:rgba(7,7,8,.45);backdrop-filter:blur(8px);color:var(--ink);font-family:var(--serif);font-size:19px;padding:13px 24px;min-height:52px;transition:.3s}
+.occasion:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.12)}
+/* ---------- gallery ---------- */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+.gal-item{position:relative;overflow:hidden;border:1px solid var(--line-soft);padding:0;text-align:left}
+.gal-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.9);transition:transform 1.1s cubic-bezier(.22,.8,.3,1),filter .5s}
+.gal-item:hover img{transform:scale(1.07);filter:brightness(1.02)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 15px;background:linear-gradient(0deg,rgba(7,7,8,.88),transparent);font-family:var(--serif);font-size:19px;color:var(--ink);opacity:0;transform:translateY(8px);transition:.45s}
+.gal-item:hover figcaption,.gal-item:focus-visible figcaption{opacity:1;transform:none}
+.gal-item.wide{grid-column:span 2}.gal-item.tall{grid-row:span 2}
+/* ---------- testimonials ---------- */
+#testimonials{background:var(--char);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden;text-align:center}
+.testi-stage{max-width:840px;margin:0 auto;position:relative;min-height:300px}
+.testi{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 8px}
+.testi.active{opacity:1;visibility:visible;transform:none;position:relative}
+.testi .stars{color:var(--gold2);letter-spacing:.5em;font-size:15px;text-indent:.5em}
+.testi blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(23px,3.4vw,34px);line-height:1.42;color:var(--ink);text-wrap:balance}
+.testi .who{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--silver)}
+.testi-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:38px}
+.testi-arrow{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;color:var(--gold2);font-size:18px;transition:.3s;display:flex;align-items:center;justify-content:center}
+.testi-arrow:hover{border-color:var(--gold);background:rgba(201,164,92,.1)}
+.testi-dots{display:flex;gap:4px}
+.testi-dots button{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.testi-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#4a4a4e;transition:.3s}
+.testi-dots button.active i{background:var(--gold2);transform:scale(1.35)}
+/* ---------- booking ---------- */
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(38px,5.5vw,76px);align-items:start}
+.contact-rows{margin-top:34px;border-top:1px solid var(--line-soft)}
+.contact-row{display:flex;justify-content:space-between;gap:20px;padding:18px 2px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.contact-row span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.contact-row b{font-weight:400;color:var(--ink);font-size:16px;text-align:right}
+.wa-btn{margin-top:28px;width:100%}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--silver);transition:.3s}
+.socials button:hover{color:var(--gold2);border-color:var(--gold);transform:translateY(-3px)}
+.form-card{background:linear-gradient(165deg,var(--char2),#101012);border:1px solid var(--line);padding:clamp(26px,3.6vw,42px);position:relative}
+.form-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.form-card h3{font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink)}
+.form-card .f-sub{font-size:14px;color:var(--muted);margin:8px 0 26px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.toggle-row{display:flex;gap:9px;flex-wrap:wrap}
+/* ---------- footer ---------- */
+footer{background:#0a0a0b;border-top:1px solid var(--line);padding:72px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:44px;padding-bottom:56px}
+.foot-brand .b-name{font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:.3em;color:var(--ink)}
+.foot-brand .b-name em{font-style:normal;color:var(--gold2)}
+.foot-brand .b-desc{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin:6px 0 18px}
+.foot-brand p{font-size:14.5px;max-width:320px}
+footer h4{font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.foot-links{list-style:none}
+.foot-links a,.foot-links button{display:inline-block;padding:6px 0;font-size:15px;color:var(--body);transition:color .3s,transform .3s;text-align:left;min-height:36px}
+.foot-links a:hover,.foot-links button:hover{color:var(--gold2);transform:translateX(4px)}
+.foot-contact p{font-size:15px;padding:5px 0}
+.foot-contact span{color:var(--muted)}
+.foot-bottom{border-top:1px solid var(--line-soft);padding:18px 0 calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-bottom .wrap{display:flex;justify-content:center}
+.foot-bottom p{font-size:clamp(9px,2.6vw,11.5px);letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+/* ---------- modal / lightbox / misc ---------- */
+.overlay{position:fixed;inset:0;z-index:1500;background:rgba(4,4,5,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex;animation:fadeUp .35s ease both}
+.modal{background:var(--char2);border:1px solid var(--line);max-width:880px;width:100%;max-height:92svh;overflow:auto;display:grid;grid-template-columns:1fr 1.1fr;transform:translateY(22px) scale(.985);transition:transform .45s cubic-bezier(.22,.8,.3,1)}
+.overlay.open .modal{transform:none}
+.modal-media{min-height:420px}
+.modal-media img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:clamp(26px,4vw,44px);position:relative}
+.modal-body h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,38px);color:var(--ink);line-height:1.15;margin:14px 0 14px}
+.modal-body p{font-size:15.5px;margin-bottom:14px}
+.modal-body ul{list-style:none;margin:18px 0 28px;border-top:1px solid var(--line-soft)}
+.modal-body li{padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:14.5px;display:flex;gap:12px}
+.modal-body li::before{content:"◆";color:var(--gold);font-size:9px;margin-top:5px}
+.x-btn{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(7,7,8,.7);border:1px solid var(--line);color:var(--ink);font-size:17px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.x-btn:hover{border-color:var(--gold);color:var(--gold2);transform:rotate(90deg)}
+.lb{flex-direction:column;gap:18px}
+.lb figure{max-width:min(1080px,94vw);text-align:center}
+.lb img{max-height:76svh;width:auto;max-width:100%;margin:0 auto;border:1px solid var(--line)}
+.lb figcaption{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);margin-top:16px}
+.lb-nav{display:flex;gap:14px;align-items:center}
+.lb-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);color:var(--gold2);font-size:19px;background:rgba(20,20,22,.7)}
+.lb-nav button:hover{border-color:var(--gold)}
+.lb-count{font-size:11px;letter-spacing:.3em;color:var(--silver);min-width:64px;text-align:center}
+#toTop{display:none;position:fixed;right:20px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:900;width:52px;height:52px;border-radius:50%;background:rgba(16,16,18,.88);border:1px solid var(--gold-soft);color:var(--gold2);font-size:18px;opacity:0;visibility:hidden;transform:translateY(12px);transition:.4s;backdrop-filter:blur(8px)}
+#toTop.show{display:block;opacity:1;visibility:visible;transform:none}
+#toTop:hover{border-color:var(--gold);background:rgba(201,164,92,.16)}
+#toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);z-index:1600;background:rgba(18,18,20,.95);border:1px solid var(--gold-soft);color:var(--ink);font-size:14px;padding:14px 24px;opacity:0;visibility:hidden;transition:.4s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  nav.main{display:none}
+  #burger{display:flex}
+  .header-cta{margin-left:auto}
+  #burger{margin-left:6px}
+  .exp-grid,.event-grid{grid-template-columns:repeat(2,1fr)}
+  .vip-grid,.about-grid,.book-grid{grid-template-columns:1fr}
+  .vip-media .main-img{height:440px}
+  .about-media img{height:460px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:210px}
+}
+@media(max-width:640px){
+  :root{--header-h:66px}
+  .brand .b-name{font-size:22px}
+  .brand .b-desc{font-size:7px;letter-spacing:.26em}
+  .header-cta{display:none}
+  .hero h1{font-size:clamp(37px,11vw,52px)}
+  .hero-ctas .btn{min-width:0;width:100%;max-width:340px}
+  .pillars .wrap{grid-template-columns:repeat(4,1fr)}
+  .pillars a{padding:15px 3px 13px}
+  .pillars b{font-size:11.5px;letter-spacing:0;white-space:nowrap}
+  .pillars span{font-size:7px;letter-spacing:.12em}
+  .hero .kicker{font-size:9.5px;letter-spacing:.3em}
+  .hero .kicker::before,.hero .kicker::after{display:none}
+  .hero-sub{font-size:11.5px;letter-spacing:.22em;line-height:2}
+  .exp-grid,.event-grid{grid-template-columns:1fr}
+  .exp-media{height:230px}
+  .vip-media .main-img{height:340px}
+  .vip-media::before{inset:12px -8px -12px 12px}
+  .vip-points{grid-template-columns:1fr}
+  .about-media img{height:380px}
+  .about-quote{right:12px;left:12px;max-width:none;bottom:14px}
+  .pillar-list{margin-top:24px}
+  .pillar-list li{flex-wrap:wrap;gap:6px 16px}
+  .pillar-list b{min-width:0}
+  .pillar-list span{flex-basis:100%;padding-left:60px}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:10px}
+  .gal-item.wide{grid-column:span 2}
+  .form-2{grid-template-columns:1fr}
+  .modal{grid-template-columns:1fr}
+  .modal-media{min-height:230px;height:230px}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .stepper .count{min-width:82px}
+  .summary dd{text-align:right}
+  .testi-stage{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script src="d4.js"></script><script src="d5.js"></script><script src="d6.js"></script><script src="d7.js"></script><script src="d8.js"></script><script src="d9.js"></script><script src="d10.js"></script><script src="d11.js"></script><script>window.__IMGS=window.__IMGS||{};(function(){function fix(){document.querySelectorAll('img,source').forEach(function(el){['src','srcset'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf('__IMGS[')===0){var k=v.slice(7,-1);if(window.__IMGS[k])el.setAttribute(a,window.__IMGS[k]);}});});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style');if(s&&s.indexOf('__IMGS[')>-1){el.setAttribute('style',s.replace(/__IMGS\[([a-z0-9]+)\]/g,function(m,k){return window.__IMGS[k]||m;}));}});}document.addEventListener('DOMContentLoaded',fix);new MutationObserver(fix).observe(document.documentElement,{subtree:true,attributes:true,childList:true});setInterval(fix,800);})();</script></head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="l-mark">NOCT<em>É</em></div>
+  <div class="l-rule"></div>
+  <div class="l-sub">Private Events &amp; VIP Hospitality</div>
+</div>
+
+<header id="siteHeader">
+  <a class="brand" href="#top" aria-label="NOCTÉ — home">
+    <span class="b-name">NOCT<em>É</em></span>
+    <span class="b-desc">Private Events &amp; VIP Hospitality</span>
+  </a>
+  <nav class="main" aria-label="Primary">
+    <a href="#experiences">Experiences</a>
+    <a href="#vip">VIP Tables</a>
+    <a href="#events">Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-gold header-cta" href="#vip">Reserve a Table</a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div id="mobileMenu" aria-hidden="true">
+  <a class="mm-link" href="#experiences">Experiences <small>01</small></a>
+  <a class="mm-link" href="#vip">VIP Tables <small>02</small></a>
+  <a class="mm-link" href="#events">Events <small>03</small></a>
+  <a class="mm-link" href="#gallery">Gallery <small>04</small></a>
+  <a class="mm-link" href="#about">About <small>05</small></a>
+  <a class="mm-link" href="#contact">Contact <small>06</small></a>
+  <a class="btn btn-gold" href="#contact">Make an Enquiry</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-label="NOCTÉ introduction">
+  <div class="hero-bg"><img src="__IMGS[f2cdbd2de2c0]" alt="Guests celebrating beneath a shower of golden confetti" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="kicker">Private Events &amp; VIP Hospitality</p>
+    <h1>
+      <span class="line"><span>Your Night.</span></span>
+      <span class="line"><span>Your Experience.</span></span>
+      <span class="line"><span>Your Rules.</span></span>
+    </h1>
+    <p class="hero-sub">Exclusive Events · Exceptional Experiences · Unforgettable Nights</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#experiences">Explore Experiences</a>
+      <a class="btn btn-ghost" href="#vip">Reserve Your VIP Table</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#experiences" aria-label="Scroll to experiences">Scroll<span class="wire"></span></a>
+  <div class="pillars">
+    <div class="wrap">
+      <a href="#vip"><b>VIP Tables</b><span>Reserved for you</span></a>
+      <a href="#vip"><b>Bottle Service</b><span>Served in style</span></a>
+      <a href="#private"><b>Private Events</b><span>Bespoke hosting</span></a>
+      <a href="#events"><b>Celebrations</b><span>Moments that last</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="sec" id="experiences">
+  <div class="glow" style="width:560px;height:560px;top:-160px;right:-180px"></div>
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="reveal">
+        <p class="kicker">Exclusive Experiences</p>
+        <h2 class="title">Nights, composed<br>like <em>works of art</em></h2>
+      </div>
+      <p class="lede reveal d1">From an intimate table for two to a full private takeover, every NOCTÉ experience is hosted end-to-end — venue, atmosphere, service and the details nobody else thinks of.</p>
+    </div>
+    <div class="exp-grid" id="expGrid"></div>
+  </div>
+</section>
+
+<!-- VIP -->
+<section class="sec" id="vip">
+  <div class="glow" style="width:640px;height:640px;bottom:-260px;left:-220px"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">VIP Table &amp; Bottle Service</p>
+      <h2 class="title">Your table is<br><em>already waiting</em></h2>
+      <p class="lede">Skip the queue, skip the uncertainty. Tell us how your night should feel and we will shape the reservation around you — pricing is shared on enquiry.</p>
+    </div>
+    <div class="vip-grid">
+      <div class="reveal">
+        <div class="vip-media">
+          <img class="main-img" src="__IMGS[b988061b97dd]" alt="A candlelit VIP lounge with curved velvet banquettes and gold detailing">
+          <div class="vip-badge">
+            <b>The NOCTÉ table ritual</b>
+            <span>Arrival greeted by name, bottles presented with ceremony, your host within reach all night.</span>
+          </div>
+        </div>
+        <div class="vip-points">
+          <div class="vip-point"><b>Hosted arrival</b><p>Priority entry and a personal welcome — no queues, no confusion at the door.</p></div>
+          <div class="vip-point"><b>Bottle presentation</b><p>Champagne and premium spirits presented at your table with full ceremony.</p></div>
+          <div class="vip-point"><b>Dedicated host</b><p>One point of contact for your table from first enquiry to final toast.</p></div>
+          <div class="vip-point"><b>Tailored touches</b><p>Names, messages, cakes and surprises — arranged quietly in advance.</p></div>
+        </div>
+      </div>
+      <div class="builder reveal d1" id="vipBuilder">
+        <h3>Request your VIP table</h3>
+        <p class="b-sub">Build your night below. Preferences are confirmed personally on enquiry — nothing is charged here.</p>
+        <form id="vipForm" novalidate>
+          <div class="field">
+            <span class="flabel" id="partyLabel">Party size</span>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+              <div class="stepper" role="group" aria-labelledby="partyLabel">
+                <button type="button" id="partyMinus" aria-label="One fewer guest">−</button>
+                <div class="count"><span id="partyCount">6</span><small>Guests</small></div>
+                <button type="button" id="partyPlus" aria-label="One more guest">+</button>
+              </div>
+              <div class="chips" id="partyChips">
+                <button type="button" class="chip" data-party="2">2</button>
+                <button type="button" class="chip" data-party="4">4</button>
+                <button type="button" class="chip sel" data-party="6">6</button>
+                <button type="button" class="chip" data-party="10">10</button>
+                <button type="button" class="chip" data-party="15">15+</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vipDate">Preferred date</label>
+            <input type="date" id="vipDate" required>
+            <p class="err" id="vipDateErr">Please choose a preferred date for your table.</p>
+          </div>
+          <div class="field">
+            <span class="flabel">Table preference</span>
+            <div class="chips" id="tableChips" role="group" aria-label="Table preference">
+              <button type="button" class="chip sel" data-table="Main Floor">Main Floor</button>
+              <button type="button" class="chip" data-table="Mezzanine">Mezzanine</button>
+              <button type="button" class="chip" data-table="Private Booth">Private Booth</button>
+              <button type="button" class="chip" data-table="Host's recommendation">Host&rsquo;s recommendation</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="flabel">Bottle service interest</span>
+            <div class="chips" id="bottleChips" role="group" aria-label="Bottle service interest">
+              <button type="button" class="chip sel" data-bottle="Champagne">Champagne</button>
+              <button type="button" class="chip" data-bottle="Premium spirits">Premium Spirits</button>
+              <button type="button" class="chip" data-bottle="Signature cocktails">Signature Cocktails</button>
+              <button type="button" class="chip" data-bottle="To be advised">To Be Advised</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vipRequests">Special requests</label>
+            <textarea id="vipRequests" placeholder="Occasion, names for the table card, a surprise at midnight…"></textarea>
+          </div>
+          <div class="summary" aria-live="polite">
+            <h4>Your night, so far</h4>
+            <dl>
+              <dt>Party</dt><dd id="sumParty">6 guests</dd>
+              <dt>Date</dt><dd id="sumDate">To be chosen</dd>
+              <dt>Table</dt><dd id="sumTable">Main Floor</dd>
+              <dt>Bottle service</dt><dd id="sumBottle">Champagne</dd>
+              <dt>Pricing</dt><dd>Shared on enquiry</dd>
+            </dl>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%">Request Reservation</button>
+          <p class="demo-note">Concept website — requests are not sent yet.</p>
+        </form>
+        <div class="success-panel" id="vipSuccess" role="status">
+          <div class="s-mark">✦</div>
+          <h4>Your table request is noted</h4>
+          <p>This is a concept website — no reservation has been sent yet. Once live, our host would confirm your table personally.</p>
+          <div class="s-sum" id="vipSuccessSum"></div>
+          <button type="button" class="btn btn-line" id="vipAgain">Plan another night</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec" id="events">
+  <div class="glow" style="width:560px;height:560px;top:0;left:-240px"></div>
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="reveal">
+        <p class="kicker">Upcoming Events</p>
+        <h2 class="title">The season&rsquo;s<br><em>signature nights</em></h2>
+        <p class="lede" style="margin-top:6px">A first look at the kind of programming NOCTÉ hosts. Dates and venues are confirmed on enquiry.</p>
+      </div>
+      <div class="filters reveal d1" id="eventFilters" role="group" aria-label="Filter events by category">
+        <button type="button" class="chip sel" data-filter="all">All Nights</button>
+        <button type="button" class="chip" data-filter="signature">Signature Nights</button>
+        <button type="button" class="chip" data-filter="private">Private</button>
+        <button type="button" class="chip" data-filter="celebration">Celebrations</button>
+      </div>
+    </div>
+    <div class="event-grid" id="eventGrid"></div>
+    <p class="demo-note" style="margin-top:30px;text-align:left">Sample programming shown for concept purposes — final dates, venues and line-ups to be confirmed.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <img src="__IMGS[3698f5446c1a]" alt="Elegantly dressed guests mingling with champagne at an evening reception">
+        <div class="about-quote">
+          <p>&ldquo;Hospitality is theatre — every guest should feel like the night was written for them.&rdquo;</p>
+          <span>The NOCTÉ philosophy</span>
+        </div>
+      </div>
+      <div class="about-copy reveal d1">
+        <p class="kicker">About the Brand</p>
+        <h2 class="title">We don&rsquo;t host parties.<br>We host <em>moments</em>.</h2>
+        <p>NOCTÉ was created for people who believe a night out should feel effortless — <strong>the right room, the right people, the right energy</strong>, and a host who has thought of everything before you arrive.</p>
+        <p>Behind every celebration is a team obsessed with detail: the lighting as you walk in, the first pour at your table, the song that lands at exactly the right second. That is the craft we bring to every guest, every table, every night.</p>
+        <ul class="pillar-list">
+          <li><span class="n">i.</span><b>Exceptional hospitality</b><span>Greeted by name, looked after all night.</span></li>
+          <li><span class="n">ii.</span><b>Exclusive experiences</b><span>Rooms and tables you cannot simply walk into.</span></li>
+          <li><span class="n">iii.</span><b>Attention to detail</b><span>The small touches guests talk about for weeks.</span></li>
+          <li><span class="n">iv.</span><b>Memorable moments</b><span>Nights designed to be remembered, not just attended.</span></li>
+        </ul>
+        <a class="btn btn-line" href="#contact" style="margin-top:32px">Start a Conversation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE EVENTS -->
+<section class="private-band" id="private" aria-label="Private events and celebrations">
+  <img src="__IMGS[e365d909ccde]" alt="A grand ballroom set for an evening celebration beneath cascading chandeliers">
+  <div class="private-shade"></div>
+  <div class="wrap private-inner">
+    <div class="reveal">
+      <p class="kicker">Private Events &amp; Celebrations</p>
+      <h2 class="title" style="max-width:640px">Your occasion,<br>hosted <em>without compromise</em></h2>
+      <p class="lede" style="max-width:560px">Tell us what you are celebrating and we will design the night around it — space, service, entertainment and atmosphere, handled by one dedicated host. Choose an occasion to begin:</p>
+    </div>
+    <div class="occasions reveal d1">
+      <button type="button" class="occasion" data-occasion="Birthday Celebration">Birthdays</button>
+      <button type="button" class="occasion" data-occasion="Private Party">Private Parties</button>
+      <button type="button" class="occasion" data-occasion="Group Celebration">Group Celebrations</button>
+      <button type="button" class="occasion" data-occasion="Special Occasion">Special Occasions</button>
+      <button type="button" class="occasion" data-occasion="Exclusive Gathering">Exclusive Gatherings</button>
+    </div>
+    <a class="btn btn-gold reveal d2" href="#contact">Enquire About Your Event</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div class="reveal">
+        <p class="kicker">The Gallery</p>
+        <h2 class="title">After dark,<br><em>in gold</em></h2>
+      </div>
+      <p class="lede reveal d1">Atmosphere is our signature. Tap any frame to step inside the night.</p>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testimonials">
+  <div class="glow" style="width:620px;height:620px;top:-220px;left:50%;transform:translateX(-50%)"></div>
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:44px">
+      <p class="kicker center">Guest Words</p>
+      <h2 class="title">Nights they<br><em>still talk about</em></h2>
+    </div>
+    <div class="testi-stage" id="testiStage"></div>
+    <div class="testi-nav">
+      <button type="button" class="testi-arrow" id="testiPrev" aria-label="Previous testimonial">←</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button type="button" class="testi-arrow" id="testiNext" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section class="sec" id="contact">
+  <div class="glow" style="width:560px;height:560px;bottom:-200px;right:-200px"></div>
+  <div class="wrap">
+    <div class="book-grid">
+      <div class="reveal">
+        <p class="kicker">Contact &amp; Booking</p>
+        <h2 class="title">Begin<br><em>your night</em></h2>
+        <p class="lede">Share a few details and our host will shape a proposal around your occasion. Prefer to talk it through? Reach us directly:</p>
+        <div class="contact-rows">
+          <div class="contact-row"><span>Phone</span><b>To be confirmed</b></div>
+          <div class="contact-row"><span>Email</span><b>To be confirmed</b></div>
+          <div class="contact-row"><span>WhatsApp</span><b>To be confirmed</b></div>
+          <div class="contact-row"><span>Location</span><b>To be confirmed</b></div>
+        </div>
+        <button type="button" class="btn btn-line wa-btn" id="waBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+          Message on WhatsApp
+        </button>
+        <p class="demo-note" style="text-align:left">WhatsApp number to be confirmed — use the enquiry form for now.</p>
+        <div class="socials" aria-label="Social media (to be confirmed)">
+          <button type="button" class="social-btn" aria-label="Instagram — handle to be confirmed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" class="social-btn" aria-label="TikTok — handle to be confirmed"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg></button>
+          <button type="button" class="social-btn" aria-label="Facebook — page to be confirmed"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></button>
+          <button type="button" class="social-btn" aria-label="X — handle to be confirmed"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></button>
+        </div>
+      </div>
+      <div class="form-card reveal d1" id="bookingCard">
+        <h3>Booking enquiry</h3>
+        <p class="f-sub">Every field helps our host tailor your night. Pricing is shared personally on enquiry.</p>
+        <form id="bookForm" novalidate>
+          <div class="form-2">
+            <div class="field">
+              <label for="bkName">Full name *</label>
+              <input type="text" id="bkName" placeholder="Your name" autocomplete="name">
+              <p class="err" data-err="bkName">Please tell us your name.</p>
+            </div>
+            <div class="field">
+              <label for="bkPhone">Phone number *</label>
+              <input type="tel" id="bkPhone" placeholder="Best number to reach you" autocomplete="tel">
+              <p class="err" data-err="bkPhone">Please add a phone number so our host can reply.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bkEmail">Email address *</label>
+            <input type="email" id="bkEmail" placeholder="you@example.com" autocomplete="email">
+            <p class="err" data-err="bkEmail">Please enter a valid email address.</p>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="bkType">Event type *</label>
+              <select id="bkType">
+                <option value="">Select an experience…</option>
+                <option>Luxury Party Hosting</option>
+                <option>VIP Table Reservation</option>
+                <option>Exclusive Bottle Service</option>
+                <option>Private Event Experience</option>
+                <option>Birthday Celebration</option>
+                <option>Special Occasion Hosting</option>
+                <option>Private Party</option>
+                <option>Group Celebration</option>
+                <option>Exclusive Gathering</option>
+                <option>Signature Night Event</option>
+                <option>Something Else</option>
+              </select>
+              <p class="err" data-err="bkType">Please choose an event type.</p>
+            </div>
+            <div class="field">
+              <label for="bkDate">Preferred date *</label>
+              <input type="date" id="bkDate">
+              <p class="err" data-err="bkDate">Please choose a preferred date.</p>
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="field">
+              <label for="bkGuests">Number of guests *</label>
+              <select id="bkGuests">
+                <option value="">Select guests…</option>
+                <option>2 guests</option><option>3–4 guests</option><option>5–8 guests</option>
+                <option>9–15 guests</option><option>16–30 guests</option><option>30+ guests</option>
+              </select>
+              <p class="err" data-err="bkGuests">Please tell us roughly how many guests.</p>
+            </div>
+            <div class="field">
+              <span class="flabel">VIP table enquiry?</span>
+              <div class="toggle-row" id="bkVip" role="group" aria-label="VIP table enquiry">
+                <button type="button" class="chip sel" data-vip="Yes — VIP table requested">Yes, VIP table</button>
+                <button type="button" class="chip" data-vip="Not this time">Not this time</button>
+                <button type="button" class="chip" data-vip="Advise me">Advise me</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bkInfo">Additional information</label>
+            <textarea id="bkInfo" placeholder="The occasion, the vibe, any surprises we should help you plan…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%">Send Enquiry</button>
+          <p class="demo-note">Concept website — enquiries are not sent yet.</p>
+        </form>
+        <div class="success-panel" id="bookSuccess" role="status">
+          <div class="s-mark">✦</div>
+          <h4>Thank you — enquiry noted</h4>
+          <p>This is a concept website — your enquiry has not been sent yet. Once live, our host would reply personally to shape your night.</p>
+          <div class="s-sum" id="bookSuccessSum"></div>
+          <button type="button" class="btn btn-line" id="bookAgain">Make another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="b-name">NOCT<em>É</em></div>
+        <div class="b-desc">Private Events &amp; VIP Hospitality</div>
+        <p>Exclusive events, exceptional experiences and unforgettable nights — hosted with obsession over every detail.</p>
+        <div class="socials" aria-label="Social media (to be confirmed)">
+          <button type="button" class="social-btn" aria-label="Instagram — handle to be confirmed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" class="social-btn" aria-label="TikTok — handle to be confirmed"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3z"/></svg></button>
+          <button type="button" class="social-btn" aria-label="Facebook — page to be confirmed"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg></button>
+          <button type="button" class="social-btn" aria-label="X — handle to be confirmed"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.8 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19z"/></svg></button>
+        </div>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul class="foot-links">
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#events">Upcoming Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About the Brand</a></li>
+          <li><a href="#private">Private Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reservations</h4>
+        <ul class="foot-links">
+          <li><a href="#vip">VIP Table Reservations</a></li>
+          <li><a href="#vip">Bottle Service</a></li>
+          <li><a href="#contact">Birthday Celebrations</a></li>
+          <li><a href="#contact">Booking Enquiry</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h4>Contact</h4>
+        <p><span>Phone —</span> To be confirmed</p>
+        <p><span>Email —</span> To be confirmed</p>
+        <p><span>WhatsApp —</span> To be confirmed</p>
+        <p><span>Location —</span> To be confirmed</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap"><p>© 2026 NOCTÉ. Concept website — brand and details to be confirmed.</p></div>
+  </div>
+</footer>
+
+<!-- EXPERIENCE MODAL -->
+<div class="overlay" id="expModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-media"><img id="modalImg" src="__IMGS[8b89838ed09a]" alt=""></div>
+    <div class="modal-body">
+      <button type="button" class="x-btn" id="modalClose" aria-label="Close">✕</button>
+      <p class="kicker" id="modalKicker">Experience</p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul id="modalList"></ul>
+      <button type="button" class="btn btn-gold" id="modalCta" style="width:100%">Enquire About This Experience</button>
+      <p class="demo-note">Pricing shared on enquiry.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="overlay lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+  <button type="button" class="x-btn" id="lbClose" aria-label="Close gallery" style="position:fixed;top:20px;right:20px">✕</button>
+  <figure>
+    <img id="lbImg" src="__IMGS[e48d6bab8e72]" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <div class="lb-nav">
+    <button type="button" id="lbPrev" aria-label="Previous image">←</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button type="button" id="lbNext" aria-label="Next image">→</button>
+  </div>
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+setTimeout(function(){var l=document.getElementById("loader");if(l&&l.parentNode)l.parentNode.removeChild(l)},1350);
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- data ---------- */
+var EXPERIENCES=[
+ {id:"party",num:"01",title:"Luxury Party Hosting",type:"Luxury Party Hosting",img:"__IMGS[8b89838ed09a]",
+  alt:"Well-dressed guests socialising at an upscale evening reception",
+  short:"A host-led celebration where every detail — room, rhythm, service — is composed around your guests.",
+  desc:"Our signature hosting service turns a good party into the night everyone measures the next one against. A dedicated NOCTÉ host shapes the evening from first arrival to final toast, coordinating venue, entertainment and service so you can simply be present in it.",
+  points:["Dedicated host from planning to last dance","Venue and atmosphere styled to your brief","Entertainment and flow of the night curated","Guest experience managed end-to-end"]},
+ {id:"vip",num:"02",title:"VIP Table Reservations",type:"VIP Table Reservation",img:"__IMGS[89b6588dd620]",
+  alt:"A private VIP booth with leather banquette seating and a set table",
+  short:"Priority entry, a table that is unmistakably yours, and a host who knows your name before you arrive.",
+  desc:"The NOCTÉ table is more than a seat — it is your base for the night. Arrive to a personal welcome, settle into reserved seating in the heart of the room, and let your host handle everything from the first bottle to the final round.",
+  points:["Priority entry with hosted arrival","Reserved seating in prime positions","Dedicated table host all night","Personalised touches arranged in advance"]},
+ {id:"bottle",num:"03",title:"Exclusive Bottle Service",type:"Exclusive Bottle Service",img:"__IMGS[b86ad69c9120]",
+  alt:"Champagne being poured into two flutes against a dark, golden backdrop",
+  short:"Champagne and premium spirits presented at your table with ceremony — never simply delivered.",
+  desc:"Bottle service, the NOCTÉ way, is a moment in itself: presented with light, music and theatre, poured by your host, and paced to the rhythm of your night. Tell us your taste and we will curate the table around it.",
+  points:["Champagne and premium spirit presentation","Curated to your taste and occasion","Signature serves and celebration moments","Pricing shared personally on enquiry"]},
+ {id:"private",num:"04",title:"Private Event Experiences",type:"Private Event Experience",img:"__IMGS[aca81acb617f]",
+  alt:"A candlelit private dining table set for an elegant evening event",
+  short:"Intimate rooms and full takeovers, designed privately for your group and nobody else.",
+  desc:"For occasions that deserve a door of their own. We design private experiences — from candlelit dinners to full venue takeovers — with bespoke styling, private service and entertainment shaped entirely around your guests.",
+  points:["Private rooms and full venue takeovers","Bespoke styling and atmosphere design","Private bar and dedicated service team","Entertainment curated for your group"]},
+ {id:"birthday",num:"05",title:"Birthday Celebrations",type:"Birthday Celebration",img:"__IMGS[2779c013ac9a]",
+  alt:"Friends celebrating around a birthday cake with sparklers",
+  short:"Milestones deserve more than a reservation. We build the birthday around the guest of honour.",
+  desc:"From the first surprise to the sparkler-lit finale, a NOCTÉ birthday is choreographed around one person. Table, cake, bottles, messages and moments — timed to land perfectly, remembered long after the night ends.",
+  points:["Guest-of-honour moments choreographed","Cake, sparklers and celebration rituals","VIP table and bottle service combined","Surprises coordinated discreetly"]},
+ {id:"occasion",num:"06",title:"Special Occasion Hosting",type:"Special Occasion Hosting",img:"__IMGS[6b3164801757]",
+  alt:"A champagne tower of coupe glasses glowing against golden bokeh lights",
+  short:"Anniversaries, reunions, promotions, proposals — the nights that mark a life, hosted beautifully.",
+  desc:"Some nights carry more weight than others. Whether it is an anniversary toast, a reunion years in the making or a question about to be asked, we host the occasion with the care the moment deserves.",
+  points:["Occasion-led planning with a dedicated host","Romantic and celebratory styling options","Champagne moments and toast rituals","Discreet coordination of surprises"]}
+];
+var EVENTS=[
+ {title:"The Golden Hour Session",cat:"signature",label:"Signature Night",img:"__IMGS[2cb9c46e43cf]",
+  alt:"Cocktail glasses raised in a toast above a city skyline at night",
+  desc:"Sunset cocktails rising into a full night of music — our signature opening ritual, hosted table by table."},
+ {title:"Noir Masquerade",cat:"signature",label:"Signature Night",img:"__IMGS[3f2af4f22ed3]",
+  alt:"Guests in ornate masquerade masks holding champagne at a formal ball",
+  desc:"Masks on, inhibitions off. An evening of mystery, champagne and theatre in a candlelit room."},
+ {title:"Sax & Champagne",cat:"signature",label:"Signature Night",img:"__IMGS[bbbaac0c2b19]",
+  alt:"A saxophonist performing live over a DJ booth to a packed crowd",
+  desc:"Live saxophone woven through the DJ set, bottles arriving to the beat — energy, elevated."},
+ {title:"The Private Salon",cat:"private",label:"Private",img:"__IMGS[918c9330fb0a]",
+  alt:"An opulent private ballroom set for an evening gala",
+  desc:"A closed-door salon evening for invited guests only — private service, private room, your rules."},
+ {title:"Rooftop Reverie",cat:"private",label:"Private",img:"__IMGS[8f2dd07e1d7a]",
+  alt:"A rooftop lounge at night overlooking a glittering city skyline",
+  desc:"An intimate rooftop gathering above the city lights, hosted for a small circle of guests."},
+ {title:"Confetti & Gold",cat:"celebration",label:"Celebration",img:"__IMGS[6616734fd944]",
+  alt:"Guests celebrating beneath a shower of golden confetti",
+  desc:"Our grand celebration format — golden confetti moments, champagne rituals and a room at full joy."}
+];
+var GALLERY=[
+ {img:"__IMGS[e48d6bab8e72]",cap:"Confetti over the floor",alt:"Confetti falling over a packed dance floor under stage lights",cls:"wide"},
+ {img:"__IMGS[57d7b09d4be9]",cap:"The craft behind the bar",alt:"A bartender preparing a cocktail in a dark, elegant bar",cls:"tall"},
+ {img:"__IMGS[f1f4774c259b]",cap:"Candlelight, composed",alt:"A candlelit table setting with crystal glassware",cls:""},
+ {img:"__IMGS[9e54a10a767d]",cap:"The lounge, before doors",alt:"A luxurious lounge interior with velvet seating and warm lighting",cls:""},
+ {img:"__IMGS[5ab97da206ef]",cap:"The first pour",alt:"Champagne being poured into flutes by a host in evening dress",cls:""},
+ {img:"__IMGS[cb12a044c53a]",cap:"Above the city",alt:"Guests mingling at a rooftop evening reception under string lights",cls:"wide"},
+ {img:"__IMGS[3125b98cb7c4]",cap:"After hours",alt:"A crystal decanter and tumbler on a dark bar counter",cls:""},
+ {img:"__IMGS[8ca2c3a38dca]",cap:"To the night",alt:"Friends toasting with cocktails at a rooftop lounge",cls:""}
+];
+var TESTIMONIALS=[
+ {quote:"From the moment we arrived, everything felt effortless. Our table, our host, the timing of every moment — it was the best birthday I have ever had.",who:"Sample — Guest, Birthday Celebration"},
+ {quote:"It never felt like a booking. It felt like the night had been written for us, and we just had to show up and live it.",who:"Sample — Guest, VIP Table"},
+ {quote:"The details are what stayed with me — greeted by name, champagne arriving at exactly the right second. Pure theatre, in the best way.",who:"Sample — Guest, Private Event"},
+ {quote:"We handed over the whole occasion and simply enjoyed our own party. Our guests are still talking about it.",who:"Sample — Host, Group Celebration"}
+];
+
+/* ---------- toast ---------- */
+var toastEl=$("#toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3400)}
+
+/* ---------- header / menu / to-top ---------- */
+var header=$("#siteHeader"),toTop=$("#toTop");
+function onScroll(){var y=window.scrollY||0;header.classList.toggle("scrolled",y>40);toTop.classList.toggle("show",y>700)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var burger=$("#burger"),menu=$("#mobileMenu");
+function setMenu(open){
+  burger.classList.toggle("open",open);menu.classList.toggle("open",open);
+  burger.setAttribute("aria-expanded",open?"true":"false");
+  burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+  menu.setAttribute("aria-hidden",open?"false":"true");
+  document.body.style.overflow=open?"hidden":"";
+}
+burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
+$$("#mobileMenu a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+
+/* ---------- reveal ---------- */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- booking prefill ---------- */
+function prefillBooking(type,info){
+  var sel=$("#bkType");
+  for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===type){sel.selectedIndex=i;break}}
+  if(info){var ta=$("#bkInfo");if(!ta.value||ta.value.indexOf(info)===-1)ta.value=info+(ta.value?"\n"+ta.value:"")}
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+  toast("Enquiry form ready — "+type);
+}
+
+/* ---------- experiences + modal ---------- */
+var expGrid=$("#expGrid");
+EXPERIENCES.forEach(function(x){
+  var card=document.createElement("article");card.className="exp-card";
+  card.innerHTML='<div class="exp-media"><img src="'+x.img+'" alt="'+x.alt+'" loading="eager"><span class="exp-num">'+x.num+'</span></div>'+
+    '<div class="exp-body"><h3>'+x.title+'</h3><p>'+x.short+'</p>'+
+    '<button type="button" class="discover" data-exp="'+x.id+'">Discover More <span aria-hidden="true">→</span></button></div>';
+  expGrid.appendChild(card);
+});
+var modal=$("#expModal"),currentExp=null;
+function openModal(x){
+  currentExp=x;
+  var img=$("#modalImg");img.src=x.img;img.alt=x.alt;
+  $("#modalKicker").textContent="Experience "+x.num;
+  $("#modalTitle").textContent=x.title;
+  $("#modalDesc").textContent=x.desc;
+  $("#modalList").innerHTML=x.points.map(function(p){return "<li>"+p+"</li>"}).join("");
+  modal.classList.add("open");document.body.style.overflow="hidden";
+  $("#modalClose").focus();
+}
+function closeModal(){modal.classList.remove("open");document.body.style.overflow=""}
+expGrid.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-exp]");if(!btn)return;
+  var x=EXPERIENCES.filter(function(i){return i.id===btn.getAttribute("data-exp")})[0];
+  if(x)openModal(x);
+});
+$("#modalClose").addEventListener("click",closeModal);
+modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+$("#modalCta").addEventListener("click",function(){
+  if(!currentExp)return;var t=currentExp.type;closeModal();
+  setTimeout(function(){prefillBooking(t,"I would like to enquire about: "+t+".")},60);
+});
+
+/* ---------- VIP builder ---------- */
+var party=6,tablePref="Main Floor",bottlePref="Champagne";
+function fmtDate(v){
+  if(!v)return "To be chosen";
+  var d=new Date(v+"T12:00:00");
+  return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
+}
+function syncVip(){
+  $("#partyCount").textContent=party>=15?"15+":party;
+  $("#sumParty").textContent=(party>=15?"15+":party)+" guests";
+  $("#sumDate").textContent=fmtDate($("#vipDate").value);
+  $("#sumTable").textContent=tablePref;
+  $("#sumBottle").textContent=bottlePref;
+  $$("#partyChips .chip").forEach(function(c){c.classList.toggle("sel",parseInt(c.getAttribute("data-party"),10)===party)});
+}
+$("#partyMinus").addEventListener("click",function(){if(party>2)party--;syncVip()});
+$("#partyPlus").addEventListener("click",function(){if(party<15)party++;syncVip()});
+$("#partyChips").addEventListener("click",function(e){
+  var c=e.target.closest("[data-party]");if(!c)return;party=parseInt(c.getAttribute("data-party"),10);syncVip();
+});
+function chipGroup(id,attr,cb){
+  $(id).addEventListener("click",function(e){
+    var c=e.target.closest("["+attr+"]");if(!c)return;
+    $$(".chip",$(id)).forEach(function(x){x.classList.remove("sel")});
+    c.classList.add("sel");cb(c.getAttribute(attr));
+  });
+}
+chipGroup("#tableChips","data-table",function(v){tablePref=v;syncVip()});
+chipGroup("#bottleChips","data-bottle",function(v){bottlePref=v;syncVip()});
+$("#vipDate").addEventListener("change",function(){$("#vipDateErr").classList.remove("show");syncVip()});
+var today=new Date();var iso=today.toISOString().slice(0,10);
+$("#vipDate").min=iso;$("#bkDate").min=iso;
+syncVip();
+$("#vipForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var date=$("#vipDate").value;
+  if(!date){$("#vipDateErr").classList.add("show");$("#vipDate").focus();return}
+  var req=$("#vipRequests").value.trim();
+  var rows=[["Party",(party>=15?"15+":party)+" guests"],["Date",fmtDate(date)],["Table preference",tablePref],["Bottle service",bottlePref]];
+  if(req)rows.push(["Special requests",req]);
+  $("#vipSuccessSum").innerHTML=rows.map(function(r){return "<div><span>"+r[0]+"</span><b></b></div>"}).join("");
+  $$("#vipSuccessSum b").forEach(function(b,i){b.textContent=rows[i][1]});
+  $("#vipForm").style.display="none";$("#vipSuccess").classList.add("show");
+  $("#vipBuilder").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#vipAgain").addEventListener("click",function(){
+  $("#vipSuccess").classList.remove("show");$("#vipForm").style.display="";syncVip();
+});
+
+/* ---------- events ---------- */
+var calSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+var pinSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var eventGrid=$("#eventGrid");
+EVENTS.forEach(function(ev){
+  var card=document.createElement("article");card.className="event-card";card.setAttribute("data-cat",ev.cat);
+  card.innerHTML='<div class="event-media"><img src="'+ev.img+'" alt="'+ev.alt+'" loading="eager">'+
+    '<span class="cat">'+ev.label+'</span><span class="sample-tag">Sample</span></div>'+
+    '<div class="event-body"><h3>'+ev.title+'</h3><p>'+ev.desc+'</p>'+
+    '<div class="event-meta"><span>'+calSvg+'Date to be confirmed</span><span>'+pinSvg+'Venue to be confirmed</span></div>'+
+    '<button type="button" class="btn btn-line" data-event="'+ev.title+'">Reserve Your Place</button></div>';
+  eventGrid.appendChild(card);
+});
+$("#eventFilters").addEventListener("click",function(e){
+  var c=e.target.closest("[data-filter]");if(!c)return;
+  $$("#eventFilters .chip").forEach(function(x){x.classList.remove("sel")});
+  c.classList.add("sel");
+  var f=c.getAttribute("data-filter");
+  $$(".event-card",eventGrid).forEach(function(card){
+    card.classList.toggle("hide",f!=="all"&&card.getAttribute("data-cat")!==f);
+  });
+});
+eventGrid.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-event]");if(!btn)return;
+  prefillBooking("Signature Night Event","I would like to reserve a place at: "+btn.getAttribute("data-event")+" (sample programming — date and venue to be confirmed).");
+});
+
+/* ---------- occasions ---------- */
+$$(".occasion").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var occ=btn.getAttribute("data-occasion");
+    var typeMap={"Birthday Celebration":"Birthday Celebration","Private Party":"Private Party","Group Celebration":"Group Celebration","Special Occasion":"Special Occasion Hosting","Exclusive Gathering":"Exclusive Gathering"};
+    prefillBooking(typeMap[occ]||occ,"Occasion: "+occ+".");
+  });
+});
+
+/* ---------- gallery + lightbox ---------- */
+var galGrid=$("#galGrid");
+GALLERY.forEach(function(g,i){
+  var fig=document.createElement("button");fig.type="button";
+  fig.className="gal-item "+g.cls;fig.setAttribute("data-gal",i);
+  fig.setAttribute("aria-label","View image: "+g.cap);
+  fig.innerHTML='<img src="'+g.img+'" alt="'+g.alt+'" loading="eager"><figcaption>'+g.cap+'</figcaption>';
+  galGrid.appendChild(fig);
+});
+var lb=$("#lightbox"),lbIdx=0;
+function showLb(i){
+  lbIdx=(i+GALLERY.length)%GALLERY.length;
+  var g=GALLERY[lbIdx],img=$("#lbImg");
+  img.src=g.img;img.alt=g.alt;$("#lbCap").textContent=g.cap;
+  $("#lbCount").textContent=(lbIdx+1)+" / "+GALLERY.length;
+}
+function openLb(i){showLb(i);lb.classList.add("open");document.body.style.overflow="hidden";$("#lbClose").focus()}
+function closeLb(){lb.classList.remove("open");document.body.style.overflow=""}
+galGrid.addEventListener("click",function(e){
+  var item=e.target.closest("[data-gal]");if(!item)return;
+  openLb(parseInt(item.getAttribute("data-gal"),10));
+});
+$("#lbClose").addEventListener("click",closeLb);
+$("#lbPrev").addEventListener("click",function(){showLb(lbIdx-1)});
+$("#lbNext").addEventListener("click",function(){showLb(lbIdx+1)});
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closeModal();closeLb();setMenu(false)}
+  if(lb.classList.contains("open")){
+    if(e.key==="ArrowLeft")showLb(lbIdx-1);
+    if(e.key==="ArrowRight")showLb(lbIdx+1);
+  }
+});
+
+/* ---------- testimonials ---------- */
+var stage=$("#testiStage"),dotsWrap=$("#testiDots"),tIdx=0,tTimer=null;
+TESTIMONIALS.forEach(function(t,i){
+  var d=document.createElement("div");d.className="testi"+(i===0?" active":"");
+  d.innerHTML='<span class="sample-tag">Sample testimonial</span><div class="stars" aria-hidden="true">★★★★★</div>'+
+    '<blockquote>&ldquo;'+t.quote+'&rdquo;</blockquote><div class="who">'+t.who+'</div>';
+  stage.appendChild(d);
+  var dot=document.createElement("button");dot.type="button";
+  dot.className=i===0?"active":"";dot.setAttribute("aria-label","Show testimonial "+(i+1));
+  dot.innerHTML="<i></i>";
+  dot.addEventListener("click",function(){goTesti(i);restartTesti()});
+  dotsWrap.appendChild(dot);
+});
+function goTesti(i){
+  tIdx=(i+TESTIMONIALS.length)%TESTIMONIALS.length;
+  $$(".testi",stage).forEach(function(el,j){el.classList.toggle("active",j===tIdx)});
+  $$("button",dotsWrap).forEach(function(el,j){el.classList.toggle("active",j===tIdx)});
+}
+function restartTesti(){clearInterval(tTimer);tTimer=setInterval(function(){goTesti(tIdx+1)},5600)}
+$("#testiPrev").addEventListener("click",function(){goTesti(tIdx-1);restartTesti()});
+$("#testiNext").addEventListener("click",function(){goTesti(tIdx+1);restartTesti()});
+restartTesti();
+
+/* ---------- booking form ---------- */
+var bkVip="Yes — VIP table requested";
+chipGroup("#bkVip","data-vip",function(v){bkVip=v});
+function fieldOk(id,valid){
+  var err=$('[data-err="'+id+'"]');
+  if(err)err.classList.toggle("show",!valid);
+  $("#"+id).style.borderColor=valid?"":"#c65b47";
+  return valid;
+}
+["bkName","bkPhone","bkEmail","bkType","bkDate","bkGuests"].forEach(function(id){
+  $("#"+id).addEventListener("input",function(){fieldOk(id,true)});
+  $("#"+id).addEventListener("change",function(){fieldOk(id,true)});
+});
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#bkName").value.trim(),phone=$("#bkPhone").value.trim(),
+      email=$("#bkEmail").value.trim(),type=$("#bkType").value,
+      date=$("#bkDate").value,guests=$("#bkGuests").value,info=$("#bkInfo").value.trim();
+  var checks=[
+    fieldOk("bkName",name.length>1),
+    fieldOk("bkPhone",phone.replace(/\D/g,"").length>=7),
+    fieldOk("bkEmail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)),
+    fieldOk("bkType",!!type),
+    fieldOk("bkDate",!!date),
+    fieldOk("bkGuests",!!guests)
+  ];
+  if(checks.indexOf(false)>-1){
+    toast("A few details are missing — please check the highlighted fields.");
+    var firstErr=$(".err.show");if(firstErr)firstErr.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  var rows=[["Name",name],["Email",email],["Phone",phone],["Event type",type],
+            ["Preferred date",fmtDate(date)],["Guests",guests],["VIP table",bkVip]];
+  if(info)rows.push(["Additional information",info]);
+  $("#bookSuccessSum").innerHTML=rows.map(function(r){return "<div><span>"+r[0]+"</span><b></b></div>"}).join("");
+  $$("#bookSuccessSum b").forEach(function(b,i){b.textContent=rows[i][1]});
+  $("#bookForm").style.display="none";$("#bookSuccess").classList.add("show");
+  $("#bookingCard").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#bookAgain").addEventListener("click",function(){
+  $("#bookSuccess").classList.remove("show");
+  var f=$("#bookForm");f.reset();f.style.display="";
+  $$("#bkVip .chip").forEach(function(c,i){c.classList.toggle("sel",i===0)});
+  bkVip="Yes — VIP table requested";
+});
+
+/* ---------- placeholders ---------- */
+$("#waBtn").addEventListener("click",function(){
+  toast("WhatsApp number to be confirmed — please use the enquiry form for now.");
+  $("#bookingCard").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$$(".social-btn").forEach(function(b){
+  b.addEventListener("click",function(){toast("Social profiles to be confirmed — follow NOCTÉ soon.")});
+});
+})();
+</script>
+</body>
+</html>
